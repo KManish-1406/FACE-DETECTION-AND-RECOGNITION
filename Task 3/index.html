@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Task 5 — Face Detection & Recognition (face-api.js)</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <!-- face-api.js (TensorFlow.js wrapper) -->
+  <script defer src="https://unpkg.com/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <h1>Task 5 — Face Detection & Recognition</h1>
+      <div class="controls">
+        <button id="startCam">Start Camera</button>
+        <label class="file">
+          <input id="imageInput" type="file" accept="image/*" />
+          <span>Open Image</span>
+        </label>
+        <button id="stopCam" class="ghost">Stop</button>
+        <button id="clearOverlays" class="ghost">Clear Overlays</button>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="panel">
+        <div class="videoStage">
+          <video id="video" autoplay playsinline muted></video>
+          <canvas id="overlay"></canvas>
+        </div>
+        <div id="status" class="status">Loading models…</div>
+      </div>
+
+      <aside class="panel side">
+        <h2>Enroll / Recognize</h2>
+
+        <div class="row">
+          <input id="personName" placeholder="Person name (e.g., John)" />
+          <button id="capture">Capture Sample</button>
+        </div>
+
+        <div class="row">
+          <button id="recognizeOn" class="primary">Start Recognition</button>
+          <button id="recognizeOff" class="ghost">Stop Recognition</button>
+        </div>
+
+        <div class="row">
+          <button id="exportDataset" class="ghost">Export Dataset</button>
+          <label class="file small">
+            <input id="importDataset" type="file" accept="application/json" />
+            <span>Import Dataset</span>
+          </label>
+          <button id="resetDataset" class="danger">Reset Dataset</button>
+        </div>
+
+        <div class="hint">
+          <b>Tips</b>: capture 3–5 samples per person from slightly different angles.  
+          Threshold used: 0.45 (lower = stricter).
+        </div>
+
+        <h3>Enrolled People</h3>
+        <ul id="people"></ul>
+      </aside>
+    </section>
+
+    <footer class="hint center">
+      Detection: <b>TinyFaceDetector</b> · Landmarks: <b>68</b> · Embeddings: <b>FaceRecognitionNet</b> (face-api.js / TF.js)
+    </footer>
+  </main>
+</body>
+</html>
